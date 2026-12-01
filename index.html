@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121c2b"><meta name="description" content="写下心事，翻开属于此刻的一页。240 条原创答案，陪你换个角度想一想。">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>答案之书</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="./" aria-label="答案之书首页"><span class="brand-mark">✧</span><span>答案之书</span></a><button id="helpButton" class="quiet icon-button" aria-label="使用说明">?</button></header>
+  <main>
+    <section class="intro"><p class="eyebrow">A LITTLE QUESTION, A LITTLE LIGHT</p><h1>心有疑问，<em>翻一页。</em></h1><p class="subtitle">把犹豫交给片刻安静，让答案为你点亮一个角度。</p></section>
+    <div class="experience">
+      <section class="ask-panel" aria-labelledby="askTitle">
+        <div class="section-label"><span class="tiny-star">✦</span> 给此刻的你</div><h2 id="askTitle">今天，想问些什么？</h2>
+        <form id="questionForm">
+          <label for="name">你的名字 <span>让这一页，有你的落款</span></label>
+          <input id="name" name="name" placeholder="怎么称呼你？" maxlength="30" autocomplete="given-name" required>
+          <label for="question">想要询问的事情 <span id="counter">0 / 200</span></label>
+          <textarea id="question" name="question" placeholder="比如：我该勇敢地迈出这一步吗？" rows="3" maxlength="200" required></textarea>
+          <fieldset><legend>为心事选一个方向</legend><div class="categories" id="categories"><button type="button" class="chip selected" data-category="全部" aria-pressed="true">随心</button><button type="button" class="chip" data-category="日常" aria-pressed="false">日常</button><button type="button" class="chip" data-category="心意" aria-pressed="false">心意</button><button type="button" class="chip" data-category="成长" aria-pressed="false">成长</button><button type="button" class="chip" data-category="选择" aria-pressed="false">选择</button><button type="button" class="chip" data-category="等待" aria-pressed="false">等待</button><button type="button" class="chip" data-category="勇气" aria-pressed="false">勇气</button></div></fieldset>
+          <button class="primary" id="drawButton" type="submit"><span>✧</span> 翻开我的答案</button>
+          <p class="form-note">先在心里默念一遍，再轻轻翻开。</p>
+        </form>
+      </section>
+      <section class="book-area" aria-label="你的答案">
+        <div class="orbit" aria-hidden="true"></div><span class="floating-star star-one" aria-hidden="true">✧</span><span class="floating-star star-two" aria-hidden="true">✦</span>
+        <div class="book" id="book">
+          <div class="book-cover" id="cover"><div class="cover-rule"><p class="cover-small">THE BOOK OF ANSWERS</p><div class="celestial" aria-hidden="true"><div class="moon"></div><span>✧</span><i>✦</i></div><h2>答案之书</h2><p class="cover-caption">每一个疑问<br>都值得被温柔以待</p><div class="cover-bottom">✦<br><span>心 事 收 藏 所</span></div></div></div>
+          <article class="answer-page" id="answerPage" hidden aria-live="polite" aria-atomic="true"><p class="page-heading">给 <span id="answerName"></span> 的一页</p><p class="page-question" id="answerQuestion"></p><div class="answer-divider">✦</div><blockquote id="answerText"></blockquote><p class="answer-category" id="answerCategory"></p><div class="page-actions"><button type="button" id="favoriteButton" class="page-button" aria-pressed="false">♡ 收藏这一页</button><button type="button" id="copyButton" class="page-button">复制</button></div><p class="page-foot">答案是灵感，选择在你手中。</p></article>
+        </div><p class="book-caption" id="bookCaption">240 条原创短句 · 等待与你相遇</p>
+      </section>
+    </div>
+    <nav class="shelf" aria-label="我的书架"><button id="historyButton"><span class="shelf-icon">◷</span><span>翻阅足迹<small>每一个认真问过的问题</small></span><span class="count" id="historyCount">0</span></button><div class="shelf-line"></div><button id="favoritesButton"><span class="shelf-icon">♡</span><span>我的收藏<small>留住与你共鸣的那一页</small></span><span class="count" id="favoriteCount">0</span></button></nav>
+    <footer><span>为每一种心情，留一盏小灯。</span><span>原创随机灵感 · 非预测</span></footer>
+  </main>
+  <dialog id="libraryDialog"><div class="dialog-top"><h2 id="libraryTitle">翻阅足迹</h2><button class="quiet close" aria-label="关闭" data-close="libraryDialog">×</button></div><p id="libraryNote" class="dialog-note"></p><div id="libraryList"></div><button id="clearHistory" class="quiet clear-button">清空翻阅记录</button></dialog>
+  <dialog id="helpDialog"><div class="dialog-top"><h2>给心事一点空间</h2><button class="quiet close" aria-label="关闭" data-close="helpDialog">×</button></div><div class="help-copy"><p>输入名字和想问的事情，选择一个方向，点击“翻开我的答案”。</p><p>书中有 240 条原创短句。答案按方向随机抽取，同一方向抽完一轮前不会重复；它不分析名字或问题，也不预测未来。</p><p>名字、问题、收藏和最近 100 条记录只保存在当前浏览器，清除浏览器数据会删除这些内容，不会跨设备同步。</p><p>手机用浏览器打开网址后，可以在浏览器菜单中选择“添加到主屏幕”（如浏览器支持）。也可以保存单文件版离线打开。</p></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="answers.js"></script><script src="app.js"></script>
+</body></html>
